@@ -181,7 +181,9 @@
       font-size: 14px;
       color: #451A03;
     }
-    .notice strong { display: block; margin-bottom: 4px; }
+    .notice-title { font-weight: 800; margin-bottom: 8px; font-size: 15px; }
+    .notice ul { padding-left: 18px; }
+    .notice li { margin-bottom: 4px; }
     footer {
       border-top: 1px solid var(--border);
       background: var(--chrome);
@@ -264,9 +266,11 @@
 
     <section id="notice">
       <div class="notice">
-        <strong>PDF 기능 및 플랫폼 안내</strong>
-        • 현재 버전(v1.0.0)에서는 <strong>PDF 원본 본문 텍스트의 직접 수정은 지원하지 않습니다.</strong> 원본 열람·회전·분할·병합·메모 주석을 제공하며, 앞으로 업데이트를 통해 차근차근 개선할 예정입니다.<br />
-        • 현재 Google Play에는 <strong>Android 버전</strong>만 우선 출시되며, 추후 <strong>Windows 버전 안내 링크</strong>도 이 페이지와 앱 내에서 제공할 예정입니다.
+        <div class="notice-title">PDF 기능 및 플랫폼 안내</div>
+        <ul>
+          <li>현재 버전(v1.0.0)에서는 <strong>PDF 원본 본문 텍스트의 직접 수정은 지원하지 않습니다.</strong> 대신 원본 열람(비밀번호 문서 포함)·화면 터치/드래그 한글 텍스트 상자·회전·분할·병합·메모 주석을 제공하며, 앞으로 업데이트를 통해 차근차근 개선할 예정입니다.</li>
+          <li>현재 Google Play에는 <strong>Android 버전</strong>만 우선 출시되며, 추후 <strong>Windows 버전 안내 링크</strong>도 이 페이지와 앱 내에서 제공할 예정입니다.</li>
+        </ul>
       </div>
     </section>
 
