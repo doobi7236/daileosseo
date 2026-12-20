@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>다읽고써 - 종이 질감 문서 뷰어 &amp; 편집기</title>
-  <meta name="description" content="HWP, HWPX, DOCX, XLSX, PPTX, PDF를 기기 내부에서 오프라인으로 읽고 수정하는 광고 없는 종이 질감 문서 앱." />
+  <title>다읽고써 - 오프라인 문서 뷰어</title>
+  <meta name="description" content="HWP·HWPX·DOCX·XLSX·PPTX·PDF·TXT를 오프라인으로 읽고 수정하는 종이 질감 문서 앱." />
   <style>
     :root {
       --bg: #FBF8F1;
@@ -13,7 +13,7 @@
       --border: #E2D9C8;
       --ink: #292524;
       --muted: #78716C;
-      --accent: #9A3412;
+      --accent: #B45309;
       --accent-soft: #FEF3C7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -89,21 +89,21 @@
     .eyebrow {
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.2px;
       color: var(--accent);
       margin-bottom: 12px;
     }
     h1 {
-      font-size: clamp(26px, 4vw, 38px);
-      line-height: 1.28;
+      font-size: clamp(25px, 4vw, 36px);
+      line-height: 1.3;
       letter-spacing: -0.5px;
       font-weight: 800;
       margin-bottom: 14px;
     }
     .lead {
-      font-size: 16px;
+      font-size: 15.5px;
       color: #57534E;
-      max-width: 640px;
+      max-width: 680px;
       margin-bottom: 22px;
     }
     .badges {
@@ -125,6 +125,7 @@
     .b-xlsx { color: #15803D; background: #F0FDF4; border-color: #BBF7D0; }
     .b-pptx { color: #C2410C; background: #FFF7ED; border-color: #FED7AA; }
     .b-pdf { color: #B91C1C; background: #FEF2F2; border-color: #FECACA; }
+    .b-txt { color: #57534E; background: #F5F5F4; border-color: #D6D3D1; }
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -157,7 +158,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
     .card {
@@ -172,18 +173,30 @@
       margin-bottom: 8px;
       color: var(--accent);
     }
-    .card p { font-size: 14px; color: #57534E; }
+    .card p { font-size: 14px; color: #57534E; line-height: 1.65; }
     .notice {
       background: var(--accent-soft);
       border: 1px solid #F59E0B66;
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       font-size: 14px;
       color: #451A03;
+      line-height: 1.7;
     }
-    .notice-title { font-weight: 800; margin-bottom: 8px; font-size: 15px; }
-    .notice ul { padding-left: 18px; }
-    .notice li { margin-bottom: 4px; }
+    .notice-title {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .notice ul {
+      padding-left: 18px;
+    }
+    .notice li {
+      margin-bottom: 6px;
+    }
+    .notice li:last-child {
+      margin-bottom: 0;
+    }
     footer {
       border-top: 1px solid var(--border);
       background: var(--chrome);
@@ -208,12 +221,12 @@
   <header>
     <div class="nav">
       <a class="brand" href="./index.html">
-        <span class="brand-icon">다</span>
+        <span class="brand-icon">✓</span>
         다읽고써
       </a>
       <div class="nav-links">
-        <a href="#features">주요 기능</a>
-        <a href="#notice">안내</a>
+        <a href="#features">포맷별 기능</a>
+        <a href="#notice">안내 및 고지</a>
         <a href="./privacy.html">개인정보처리방침</a>
       </div>
     </div>
@@ -221,11 +234,10 @@
 
   <main>
     <div class="hero">
-      <div class="eyebrow">EDITORIAL PAPER STUDIO</div>
+      <div class="eyebrow">ANDROID 오프라인 문서 뷰어 &amp; 편집기</div>
       <h1>차분하고 선명한 종이 질감으로,<br />모든 문서를 끝까지 편안하게</h1>
       <p class="lead">
-        <strong>다읽고써</strong>는 순수 Rust 엔진을 탑재해 모든 문서를 기기 내부에서만 빠르게 읽고 수정하는
-        <strong>광고 없는</strong> 오프라인 문서 뷰어 &amp; 편집기입니다.
+        <strong>다읽고써</strong>는 HWP, HWPX, DOCX, XLSX, PPTX, PDF, TXT 문서를 기기 내부에서 오프라인으로 읽고 수정할 수 있는 문서 유틸리티입니다.
       </p>
       <div class="badges">
         <span class="badge b-hwp">HWP</span>
@@ -234,65 +246,56 @@
         <span class="badge b-xlsx">XLSX</span>
         <span class="badge b-pptx">PPTX</span>
         <span class="badge b-pdf">PDF</span>
-        <span class="badge" style="color:#57534E;background:#F5F5F4;border-color:#D6D3D1;">TXT</span>
+        <span class="badge b-txt">TXT</span>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="#download">Google Play 출시 준비 중 (₩100)</a>
+        <a class="btn btn-primary" href="#notice">Android v1.0.0 출시 준비 중</a>
         <a class="btn btn-secondary" href="./privacy.html">개인정보처리방침 보기</a>
       </div>
     </div>
 
     <section id="features">
-      <h2>주요 기능</h2>
+      <h2>포맷별 주요 기능</h2>
       <div class="grid">
         <div class="card">
-          <h3>원본 서식 보존 편집</h3>
-          <p>HWP · HWPX · DOCX · XLSX · PPTX 문단을 직접 탭해 수정하거나 찾기/바꾸기로 편집하고, 원본은 그대로 둔 채 새 파일로 저장합니다.</p>
+          <h3>HWP · HWPX</h3>
+          <p>A4 종이 질감 시트와 4모서리 여백 표시선으로 편안하게 열람하며, 표 구조 표시, 문단·표 셀 직접 편집, 찾기(하이라이트) 및 텍스트 치환(미리보기 후 저장)을 지원합니다.</p>
         </div>
         <div class="card">
-          <h3>PDF 원본 뷰어 &amp; 도구</h3>
-          <p>PDF 원본 페이지 보기(확대/축소·비밀번호 문서 열람), 화면 터치/드래그 한글 텍스트 상자, 90° 회전, 분할, 병합, 메모 주석을 제공합니다.</p>
+          <h3>DOCX · TXT</h3>
+          <p>표와 줄바꿈을 유지한 열람 및 문단·표 셀 직접 편집을 지원하며, TXT 파일의 UTF-8 및 EUC-KR(CP949) 인코딩을 자동으로 지원합니다.</p>
         </div>
         <div class="card">
-          <h3>편안한 종이 질감 UI</h3>
-          <p>따뜻한 아이보리 종이 바탕, 글자 크기 조절(가-/가+), 읽기 진행 바, 주석 메모 사이드 패널로 눈의 피로를 줄입니다.</p>
+          <h3>XLSX</h3>
+          <p>열(A, B, C…)·행(1, 2, 3…) 격자 화면, 상단 셀 내용 표시줄(fx), 하단 시트 탭 전환 및 셀 수정을 지원합니다.</p>
         </div>
         <div class="card">
-          <h3>100% 오프라인 안심 처리</h3>
-          <p>회원가입, 광고, 분석 추적이 없습니다. 사용자가 선택한 파일만 기기 내부에서 처리되며 외부 서버로 전송되지 않습니다.</p>
+          <h3>PPTX</h3>
+          <p>슬라이드 카드 형태로 페이지별 내용을 열람하고 텍스트를 수정할 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <h3>PDF</h3>
+          <p>원본 페이지 열람(확대/축소), 비밀번호 보호 PDF 열람, 화면 터치·드래그 한글 텍스트 상자(배경 가리기 지원), 90° 회전, 페이지 범위 분할, 여러 PDF 병합, 메모 주석을 지원합니다.</p>
         </div>
       </div>
     </section>
 
     <section id="notice">
       <div class="notice">
-        <div class="notice-title">PDF 기능 및 플랫폼 안내</div>
+        <div class="notice-title">안내 및 고지</div>
         <ul>
-          <li>현재 버전(v1.0.0)에서는 <strong>PDF 원본 본문 텍스트의 직접 수정은 지원하지 않습니다.</strong> 대신 원본 열람(비밀번호 문서 포함)·화면 터치/드래그 한글 텍스트 상자·회전·분할·병합·메모 주석을 제공하며, 앞으로 업데이트를 통해 차근차근 개선할 예정입니다.</li>
-          <li>현재 Google Play에는 <strong>Android 버전</strong>만 우선 출시되며, 추후 <strong>Windows 버전 안내 링크</strong>도 이 페이지와 앱 내에서 제공할 예정입니다.</li>
+          <li>PDF 기존 본문 텍스트를 워드처럼 직접 줄바꿈·재정렬 수정하는 기능은 지원하지 않습니다.</li>
+          <li>회원가입, 광고, 외부 서버 전송이 없으며 사용자가 선택한 파일만 기기 내부에서 처리됩니다.</li>
+          <li>문서 수정 시 원본 파일을 덮어쓰지 않고 새 파일로 저장합니다. 중요한 문서는 편집 전 별도 백업을 권장합니다.</li>
+          <li>다읽고써는 공개 표준 및 독립 구현을 기반으로 다양한 문서 형식을 지원하는 앱이며, 각 파일 형식 관련 상표권자의 공식 제품 또는 제휴 제품이 아닙니다.</li>
         </ul>
-      </div>
-    </section>
-
-    <section id="download">
-      <h2>플랫폼</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Android (Google Play)</h3>
-          <p>v1.0.0 · ₩100 (광고·구독 없음) · 출시 심사 준비 중</p>
-        </div>
-        <div class="card">
-          <h3>Windows 데스크톱</h3>
-          <p>추후 다운로드 링크 안내 예정</p>
-        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="footer-inner">
-      <div><strong>다읽고써</strong> · 패키지명: <code>com.daileosseo.app</code></div>
-      <div>다읽고써는 공개 표준 및 독립 구현을 기반으로 다양한 문서 형식을 지원하는 앱이며, 각 파일 형식 관련 상표권자의 공식 제품 또는 제휴 제품이 아닙니다. 중요한 문서는 편집 전 별도 백업을 권장합니다.</div>
+      <div><strong>다읽고써</strong> · Android (<code>com.daileosseo.app</code>)</div>
       <div><a href="./privacy.html">개인정보처리방침</a> · 문의: <a href="mailto:doobi7236@gmail.com">doobi7236@gmail.com</a></div>
     </div>
   </footer>
